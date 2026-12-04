@@ -80,11 +80,18 @@ export function AdminAuthForm({ mode }: { mode: 'sign-in' | 'sign-up' }) {
             {pending ? 'Please wait…' : isSignUp ? 'Create account' : 'Sign in'}
           </PrimaryButton>
         </form>
-        {isSignUp && (
+        {isSignUp ? (
           <p className="text-center text-sm text-muted-foreground">
             Already set up?{' '}
             <Link href="/admin/sign-in" className="font-medium text-foreground underline underline-offset-4">
               Sign in
+            </Link>
+          </p>
+        ) : (
+          <p className="text-center text-sm text-muted-foreground">
+            First time here?{' '}
+            <Link href="/admin/setup" className="font-medium text-foreground underline underline-offset-4">
+              Sign up
             </Link>
           </p>
         )}
