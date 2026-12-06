@@ -8,7 +8,7 @@ import { useStore, type PolicyKey } from './store-provider'
 
 const TRUST_ITEMS: { Icon: typeof Banknote; title: string; detail?: string }[] = [
   { Icon: Banknote, title: 'Cash on Delivery Available' },
-  { Icon: RefreshCcw, title: '7-Day Easy Return & Exchange' },
+  { Icon: RefreshCcw, title: '5-Day Easy Return & Exchange' },
   { Icon: Truck, title: 'Delivery in 7–10 days', detail: 'Delivered across India' },
 ]
 

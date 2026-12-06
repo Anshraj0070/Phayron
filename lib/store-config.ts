@@ -15,8 +15,14 @@ export type Product = {
   images?: string[]
   imageAltTexts?: string[]
   specifications?: {
-    fabric: string
+    fabric?: string
+    material?: string
     color?: string
+    length?: string
+    width?: string
+    capacity?: string
+    type?: string
+    genericName?: string
     patternType?: string
     neck?: string
     sleeveLength?: string
@@ -255,6 +261,34 @@ export const PRODUCTS: Product[] = [
     },
   },
   {
+    id: 'mens-white-compression-base-layer',
+    title: "Men's Compression Shirt, Long Sleeve Gym t-shirt, Athletic Base Layer, Western Vastra Activewear",
+    category: 'men',
+    price: 399,
+    mrp: 499,
+    showMrp: true,
+    optionLabel: 'Size',
+    options: ['S', 'M', 'L', 'XL'],
+    images: [
+      '/products/mens-white-compression-1.webp',
+      '/products/mens-white-compression-2.webp',
+      '/products/mens-white-compression-3.webp',
+      '/products/mens-white-compression-4.webp',
+    ],
+    imageAltTexts: [
+      "Front view of the men's white long sleeve compression gym shirt with Disturbia print",
+      "Back view of the men's white long sleeve compression gym shirt",
+      "Model wearing the white long sleeve compression gym shirt, front view",
+      "Model wearing the white long sleeve compression gym shirt, back view",
+    ],
+    specifications: {
+      fabric: 'Polyester',
+      color: 'White',
+      neck: 'Round neck',
+      sleeveLength: 'Long sleeve',
+    },
+  },
+  {
     id: 'womens-workout-top',
     title: "Women's Ragnal Crop Top",
     category: 'women',
@@ -331,14 +365,62 @@ export const PRODUCTS: Product[] = [
     },
   },
   {
-    id: 'gym-shaker-bottle',
-    title: 'Gym Shaker / Water Bottle',
+    id: 'home-workout-combo-pack-of-4',
+    title: 'Home Workout combo (Pack of 4) I 2 Hand Strengthening Gripper I 1 Resistance Tube and 1 Gripper for Men & Women for Home & Gym exercise',
     category: 'accessories',
-    price: null,
+    price: 499,
     mrp: null,
     showMrp: false,
-    optionLabel: 'Variant',
-    options: ['500ml', '750ml', '1L'],
+    optionLabel: 'Size',
+    options: ['Free Size'],
+    images: [
+      '/products/home-workout-combo-1.webp',
+      '/products/home-workout-combo-2.webp',
+      '/products/home-workout-combo-3.webp',
+      '/products/home-workout-combo-4.webp',
+      '/products/home-workout-combo-5.webp',
+      '/products/home-workout-combo-6.webp',
+    ],
+    imageAltTexts: [
+      'Home Workout combo Pack of 4 with hand grippers, finger resistance bands, and resistance tube',
+      'Blue adjustable hand strengthening gripper with counter',
+      'Black 21LB finger resistance exerciser band',
+      'Yellow foam handle hand gripper',
+      'Grey 11LB finger resistance exerciser band',
+      'Figure-8 resistance tube with foam handles',
+    ],
+    specifications: {
+      material: 'Rubber',
+      color: 'Multicolor',
+      length: '15 cm',
+      width: '15 cm',
+    },
+  },
+  {
+    id: 'gym-shaker-bottle',
+    title: 'GYM Shakers for Protein Shake with 2 Storage Compartment for workout (Pack of 1)',
+    category: 'accessories',
+    price: 172,
+    mrp: null,
+    showMrp: false,
+    optionLabel: 'Size',
+    options: ['Free Size'],
+    images: [
+      '/products/gym-shaker-spider-1.webp',
+      '/products/gym-shaker-spider-2.webp',
+      '/products/gym-shaker-spider-3.webp',
+    ],
+    imageAltTexts: [
+      'Black and red Spider Bottle protein shaker with 2 storage compartments',
+      'Leak-proof seal demonstration of the gym shaker bottle',
+      'Exploded view showing sealing cover, mixing ball, cup, and storage compartments',
+    ],
+    specifications: {
+      capacity: '500ml',
+      type: 'Shaker',
+      material: 'PVC',
+      genericName: 'Cycling Water Bottles & Shakers',
+    },
   },
   {
     id: 'hand-grip-strengthener',

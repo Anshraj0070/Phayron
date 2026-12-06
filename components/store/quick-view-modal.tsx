@@ -91,8 +91,14 @@ function QuickViewBody({ product }: { product: Product }) {
           <ul className="list-disc flex flex-col gap-1 pl-5 text-sm leading-relaxed text-muted-foreground">
             {product.specifications ? (
               <>
-                <li>Fabric: {product.specifications.fabric}</li>
+                {product.specifications.fabric && <li>Fabric: {product.specifications.fabric}</li>}
+                {product.specifications.material && <li>Material: {product.specifications.material}</li>}
                 {product.specifications.color && <li>Color: {product.specifications.color}</li>}
+                {product.specifications.length && <li>Product Length: {product.specifications.length}</li>}
+                {product.specifications.width && <li>Product Width: {product.specifications.width}</li>}
+                {product.specifications.capacity && <li>Capacity: {product.specifications.capacity}</li>}
+                {product.specifications.type && <li>Type: {product.specifications.type}</li>}
+                {product.specifications.genericName && <li>Generic Name: {product.specifications.genericName}</li>}
                 {product.specifications.patternType && <li>Pattern: {product.specifications.patternType}</li>}
                 {product.specifications.neck && <li>Neck: {product.specifications.neck}</li>}
                 {product.specifications.sleeveLength && <li>Sleeve length: {product.specifications.sleeveLength}</li>}
