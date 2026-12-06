@@ -422,36 +422,6 @@ export const PRODUCTS: Product[] = [
       genericName: 'Cycling Water Bottles & Shakers',
     },
   },
-  {
-    id: 'hand-grip-strengthener',
-    title: 'Adjustable Hand Grip Strengthener',
-    category: 'accessories',
-    price: null,
-    mrp: null,
-    showMrp: true,
-    optionLabel: 'Variant',
-    options: ['Standard', 'With Counter'],
-  },
-  {
-    id: 'dumbbells-pair',
-    title: 'PVC / Hex Dumbbells Set',
-    category: 'accessories',
-    price: null,
-    mrp: null,
-    showMrp: false,
-    optionLabel: 'Variant',
-    options: ['2.5kg x 2', '5kg x 2'],
-  },
-  {
-    id: 'custom-slot-1',
-    title: 'Product Name',
-    category: 'accessories',
-    price: null,
-    mrp: null,
-    showMrp: false,
-    optionLabel: 'Variant',
-    options: ['Option 1', 'Option 2'],
-  },
 ]
 
 export const SIZES_FOR_EXCHANGE = ['S', 'M', 'L', 'XL']
