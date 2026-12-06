@@ -400,7 +400,7 @@ export const PRODUCTS: Product[] = [
     id: 'gym-shaker-bottle',
     title: 'GYM Shakers for Protein Shake with 2 Storage Compartment for workout (Pack of 1)',
     category: 'accessories',
-    price: 172,
+    price: 299,
     mrp: null,
     showMrp: false,
     optionLabel: 'Size',
