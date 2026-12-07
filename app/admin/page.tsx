@@ -15,6 +15,29 @@ function formatDate(d: Date) {
   return d.toLocaleString('en-IN', { timeZone: 'Asia/Kolkata', dateStyle: 'medium', timeStyle: 'short' })
 }
 
+function formatDayHeading(d: Date) {
+  return d.toLocaleDateString('en-IN', {
+    timeZone: 'Asia/Kolkata',
+    day: 'numeric',
+    month: 'short',
+    year: 'numeric',
+  })
+}
+
+function groupByDate<T extends { createdAt: Date }>(rows: T[]) {
+  const groups: { date: string; items: T[] }[] = []
+  for (const row of rows) {
+    const date = formatDayHeading(row.createdAt)
+    const last = groups[groups.length - 1]
+    if (last && last.date === date) {
+      last.items.push(row)
+    } else {
+      groups.push({ date, items: [row] })
+    }
+  }
+  return groups
+}
+
 export default async function AdminPage({ searchParams }: { searchParams: Promise<{ tab?: string }> }) {
   const session = await requireAdmin()
   const tab = (await searchParams).tab === 'returns' ? 'returns' : 'orders'
@@ -62,91 +85,115 @@ export default async function AdminPage({ searchParams }: { searchParams: Promis
           orderRows.length === 0 ? (
             <EmptyState text="No orders yet. New orders appear here the moment a customer places them." />
           ) : (
-            <TableShell>
-              <thead>
-                <tr>
-                  {['Order', 'Customer', 'Address', 'Items', 'Total', 'Status'].map((h) => (
-                    <Th key={h}>{h}</Th>
-                  ))}
-                </tr>
-              </thead>
-              <tbody>
-                {orderRows.map((o) => (
-                  <tr key={o.id} className="border-t border-border align-top">
-                    <Td>
-                      <div className="font-medium text-foreground">#{o.id}</div>
-                      <div className="text-xs text-muted-foreground">{formatDate(o.createdAt)}</div>
-                    </Td>
-                    <Td>
-                      <div className="font-medium text-foreground">{o.customerName}</div>
-                      <a href={`tel:${o.mobile}`} className="text-xs text-muted-foreground underline underline-offset-2">
-                        {o.mobile}
-                      </a>
-                      {o.email && <div className="text-xs text-muted-foreground">{o.email}</div>}
-                    </Td>
-                    <Td className="min-w-48">
-                      {o.street}, {o.city}, {o.state} - {o.pincode}
-                    </Td>
-                    <Td className="min-w-56">
-                      <ul className="flex flex-col gap-1">
-                        {o.items.map((i, idx) => (
-                          <li key={idx}>
-                            {i.title} <span className="text-muted-foreground">· {i.option} × {i.qty}</span>
-                          </li>
+            <div className="flex flex-col gap-6">
+              {groupByDate(orderRows).map(({ date, items }) => (
+                <section key={date} className="flex flex-col gap-2">
+                  <div className="flex items-center justify-between px-1">
+                    <h2 className="text-sm font-semibold text-foreground">{date}</h2>
+                    <span className="text-xs text-muted-foreground">
+                      {items.length} {items.length === 1 ? 'order' : 'orders'}
+                    </span>
+                  </div>
+                  <TableShell>
+                    <thead>
+                      <tr>
+                        {['Order', 'Customer', 'Address', 'Items', 'Total', 'Status'].map((h) => (
+                          <Th key={h}>{h}</Th>
                         ))}
-                      </ul>
-                      {o.coupon && <div className="mt-1 text-xs text-muted-foreground">Coupon: {o.coupon}</div>}
-                    </Td>
-                    <Td className="whitespace-nowrap font-medium text-foreground">
-                      {formatPrice(o.total)}
-                      <div className="text-xs font-normal text-muted-foreground">COD</div>
-                    </Td>
-                    <Td>
-                      <StatusSelect kind="order" id={o.id} value={o.status} options={ORDER_STATUSES} />
-                    </Td>
-                  </tr>
-                ))}
-              </tbody>
-            </TableShell>
+                      </tr>
+                    </thead>
+                    <tbody>
+                      {items.map((o) => (
+                        <tr key={o.id} className="border-t border-border align-top">
+                          <Td>
+                            <div className="font-medium text-foreground">#{o.id}</div>
+                            <div className="text-xs text-muted-foreground">{formatDate(o.createdAt)}</div>
+                          </Td>
+                          <Td>
+                            <div className="font-medium text-foreground">{o.customerName}</div>
+                            <a href={`tel:${o.mobile}`} className="text-xs text-muted-foreground underline underline-offset-2">
+                              {o.mobile}
+                            </a>
+                            {o.email && <div className="text-xs text-muted-foreground">{o.email}</div>}
+                          </Td>
+                          <Td className="min-w-48">
+                            {o.street}, {o.city}, {o.state} - {o.pincode}
+                          </Td>
+                          <Td className="min-w-56">
+                            <ul className="flex flex-col gap-1">
+                              {o.items.map((i, idx) => (
+                                <li key={idx}>
+                                  {i.title} <span className="text-muted-foreground">· {i.option} × {i.qty}</span>
+                                </li>
+                              ))}
+                            </ul>
+                            {o.coupon && <div className="mt-1 text-xs text-muted-foreground">Coupon: {o.coupon}</div>}
+                          </Td>
+                          <Td className="whitespace-nowrap font-medium text-foreground">
+                            {formatPrice(o.total)}
+                            <div className="text-xs font-normal text-muted-foreground">COD</div>
+                          </Td>
+                          <Td>
+                            <StatusSelect kind="order" id={o.id} value={o.status} options={ORDER_STATUSES} />
+                          </Td>
+                        </tr>
+                      ))}
+                    </tbody>
+                  </TableShell>
+                </section>
+              ))}
+            </div>
           )
         ) : returnRows.length === 0 ? (
           <EmptyState text="No return or exchange requests yet." />
         ) : (
-          <TableShell>
-            <thead>
-              <tr>
-                {['Request', 'Order / Mobile', 'Item', 'Type', 'Reason', 'UPI / Refund', 'Status'].map((h) => (
-                  <Th key={h}>{h}</Th>
-                ))}
-              </tr>
-            </thead>
-            <tbody>
-              {returnRows.map((r) => (
-                <tr key={r.id} className="border-t border-border align-top">
-                  <Td>
-                    <div className="font-medium text-foreground">{r.id}</div>
-                    <div className="text-xs text-muted-foreground">{formatDate(r.createdAt)}</div>
-                  </Td>
-                  <Td>
-                    <div className="font-medium text-foreground">#{r.orderId}</div>
-                    <a href={`tel:${r.mobile}`} className="text-xs text-muted-foreground underline underline-offset-2">
-                      {r.mobile}
-                    </a>
-                  </Td>
-                  <Td className="min-w-40">{r.item}</Td>
-                  <Td>
-                    {r.requestType}
-                    {r.newSize && <div className="text-xs text-muted-foreground">New size: {r.newSize}</div>}
-                  </Td>
-                  <Td className="min-w-40">{r.reason}</Td>
-                  <Td className="min-w-40 break-all">{r.refundDetails ?? '—'}</Td>
-                  <Td>
-                    <StatusSelect kind="return" id={r.id} value={r.status} options={RETURN_STATUSES} />
-                  </Td>
-                </tr>
-              ))}
-            </tbody>
-          </TableShell>
+          <div className="flex flex-col gap-6">
+            {groupByDate(returnRows).map(({ date, items }) => (
+              <section key={date} className="flex flex-col gap-2">
+                <div className="flex items-center justify-between px-1">
+                  <h2 className="text-sm font-semibold text-foreground">{date}</h2>
+                  <span className="text-xs text-muted-foreground">
+                    {items.length} {items.length === 1 ? 'request' : 'requests'}
+                  </span>
+                </div>
+                <TableShell>
+                  <thead>
+                    <tr>
+                      {['Request', 'Order / Mobile', 'Item', 'Type', 'Reason', 'UPI / Refund', 'Status'].map((h) => (
+                        <Th key={h}>{h}</Th>
+                      ))}
+                    </tr>
+                  </thead>
+                  <tbody>
+                    {items.map((r) => (
+                      <tr key={r.id} className="border-t border-border align-top">
+                        <Td>
+                          <div className="font-medium text-foreground">{r.id}</div>
+                          <div className="text-xs text-muted-foreground">{formatDate(r.createdAt)}</div>
+                        </Td>
+                        <Td>
+                          <div className="font-medium text-foreground">#{r.orderId}</div>
+                          <a href={`tel:${r.mobile}`} className="text-xs text-muted-foreground underline underline-offset-2">
+                            {r.mobile}
+                          </a>
+                        </Td>
+                        <Td className="min-w-40">{r.item}</Td>
+                        <Td>
+                          {r.requestType}
+                          {r.newSize && <div className="text-xs text-muted-foreground">New size: {r.newSize}</div>}
+                        </Td>
+                        <Td className="min-w-40">{r.reason}</Td>
+                        <Td className="min-w-40 break-all">{r.refundDetails ?? '—'}</Td>
+                        <Td>
+                          <StatusSelect kind="return" id={r.id} value={r.status} options={RETURN_STATUSES} />
+                        </Td>
+                      </tr>
+                    ))}
+                  </tbody>
+                </TableShell>
+              </section>
+            ))}
+          </div>
         )}
       </main>
     </div>
